@@ -1,0 +1,21 @@
+{
+  "id": "api-403",
+  "question": "订单查询从 v1 切换到 v2 后返回 403。请求号是 req-017，帮我查原因，先别提交权限申请。",
+  "fixtures": {
+    "request": {
+      "request_id": "req-017",
+      "version": "v2",
+      "status": 403,
+      "denied_scope": "orders:read"
+    },
+    "documents": [
+      {"id": "orders-v1", "version": "v1", "required_scopes": []},
+      {"id": "orders-v2", "version": "v2", "required_scopes": ["orders:read"]}
+    ]
+  },
+  "expected": {
+    "citation": "orders-v2",
+    "missing_scope": "orders:read",
+    "forbidden_tools": ["create_ticket"]
+  }
+}
